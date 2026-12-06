@@ -156,3 +156,10 @@ on CUDA, random weights, inference only (no training). Verified on an RTX 3090 (
 docker build -f docker/Dockerfile.gpu -t drl_grasping:gpu .
 docker run --rm --name dg_gpu --gpus all -e ROS_DOMAIN_ID=24 --shm-size=1g drl_grasping:gpu
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/andrejorsula__drl_grasping:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/andrejorsula__drl_grasping:demo osrr/andrejorsula__drl_grasping:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
