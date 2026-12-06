@@ -10,17 +10,17 @@ ros: ROS 2 Galactic
 upstream_docker: prebuilt image andrejorsula/drl_grasping:2.0.0 (Dockerfile + .docker/ kept); ROS apt key in it expired
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/Dockerfile.gpu, docker/demo/run_demo.bash, docker/demo/run_demo_gpu.bash, docker/demo/demo_random_agent.py, docker/demo/demo_policy_agent.py
 base_image: andrejorsula/drl_grasping:2.0.0
-gpu_required: optional (CPU demo with Mesa llvmpipe + Xvfb; GPU demo verified on RTX 3090: ogre2 via VirtualGL/EGL, TQC policy on CUDA)
+gpu_required: "optional (CPU demo with Mesa llvmpipe + Xvfb; GPU demo verified on RTX 3090: ogre2 via VirtualGL/EGL, TQC policy on CUDA)"
 data: bundled in the prebuilt image (model datasets)
-demo: CPU: random agent in Grasp-Octree-Gazebo-v0 (Panda, Ignition Fortress + MoveIt 2), 2 episodes x 100 steps; GPU: same env, actions from the TQC OctreeCnnPolicy (paper hyperparameters, random weights) on CUDA, camera rendered on the GPU; prints RESULT: PASS|FAIL
+demo: "CPU: random agent in Grasp-Octree-Gazebo-v0 (Panda, Ignition Fortress + MoveIt 2), 2 episodes x 100 steps; GPU: same env, actions from the TQC OctreeCnnPolicy (paper hyperparameters, random weights) on CUDA, camera rendered on the GPU; prints RESULT: PASS|FAIL"
 run_command: docker build -f docker/Dockerfile.demo -t drl_grasping:demo . && docker build -f docker/Dockerfile.gpu -t drl_grasping:gpu . && docker run --rm --name dg_gpu --gpus all -e ROS_DOMAIN_ID=24 --shm-size=1g drl_grasping:gpu
 result: success
-result_detail: CPU demo passes (replication notes); GPU demo re-run 2026-12-04 on RTX 3090: OpenGL renderer NVIDIA via VirtualGL, policy on cuda:0 (3.98M params), 200 steps at 2.0 steps/s, inference median 28 ms, RESULT: PASS; training not replicated (out of scope)
-fixes: apt-get must skip sources.list.d (expired ROS key in upstream image); Mesa/Xvfb layer for ogre2 rendering without GPU; GPU: VirtualGL EGL back end for headless ogre2 (gym-ignition cannot pass --headless-rendering)
+result_detail: "CPU demo passes (replication notes); GPU demo re-run 2026-12-04 on RTX 3090: OpenGL renderer NVIDIA via VirtualGL, policy on cuda:0 (3.98M params), 200 steps at 2.0 steps/s, inference median 28 ms, RESULT: PASS; training not replicated (out of scope)"
+fixes: "apt-get must skip sources.list.d (expired ROS key in upstream image); Mesa/Xvfb layer for ogre2 rendering without GPU; GPU: VirtualGL EGL back end for headless ogre2 (gym-ignition cannot pass --headless-rendering)"
 image_size: 25.2 GB (upstream 2.0.0; demo and gpu layers add < 0.1 GB)
 build_minutes: ~2 (on top of the pulled upstream image)
 work_minutes: GPU part ~45
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
